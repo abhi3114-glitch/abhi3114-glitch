@@ -4,6 +4,14 @@ A Windows application for reviewing whether a worker is standing beside a ladder
 
 **Release status:** ready for a recorded-video demonstration and a supervised site pilot. The revised tracker reached 91.7% frame agreement on three labeled intervals in the firefighter demonstration. The paused-worker interval reached 76.4%, and a distant-camera challenge exposed missed climbs. Factory acceptance remains open. Use the existing factory safety procedures throughout the pilot.
 
+## Test the firefighter recording
+
+[Download the firefighter preview MP4](https://raw.githubusercontent.com/abhi3114-glitch/abhi3114-glitch/factory-ladder-monitor/examples/firefighter-preview.mp4) to see the full 48.5-second scene or try your own video player. This smaller copy is for viewing. The benchmark uses the original 1080p recording.
+
+[Download the project with the original recording](https://github.com/abhi3114-glitch/abhi3114-glitch/archive/refs/heads/factory-ladder-monitor.zip), extract it, and follow **Run from the source distribution** below. After setup, double-click **Test_Firefighter_Video.cmd**. It restores the original MP4 from two files included in the checkout, checks its SHA-256, and opens the monitor with the same ladder calibration used in the benchmark. No camera or separate video download is required.
+
+Watch the worker stand beside the ladder (3�26 s), climb (29�34 s) and pause on a rung (36�48 s). The original file is saved at `examples/firefighter.mp4`. If you already have the portable Windows package, drag that restored file onto its firefighter launcher.
+
 ## Run the Windows review package
 
 1. Extract the entire Windows ZIP to a writable folder on a 64-bit Windows machine. Keep the runtime and models folders beside the launchers. The portable package includes Python and model weights and can run offline.
@@ -20,7 +28,8 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe fetch_models.py
 .\.venv\Scripts\python.exe check_install.py
-.\.venv\Scripts\python.exe monitor.py --source "C:\Videos\ladder.mp4" --select-zone --detail
+.\.venv\Scripts\python.exe examples/restore_video.py
+.\.venv\Scripts\python.exe monitor.py --source examples/firefighter.mp4 --config firefighter_test.json --detail
 ```
 
 Model acquisition requires internet access on the first run if the weights are absent. Existing files are verified by SHA-256. The detector uses OpenCV Zoo YOLOX and the pose estimator uses Google MediaPipe Pose Landmarker Lite. The release uses pretrained weights. The improvements in this release are in worker selection and temporal tracking. The YOLOX redistribution notice is under models/.
