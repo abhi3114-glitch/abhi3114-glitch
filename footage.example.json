@@ -1,0 +1,12 @@
+[
+  {
+    "video": "site-recording.mp4",
+    "intervals": [
+      [0, 10, "standing"],
+      [12, 16, "ascent"],
+      [17, 23, "pause"],
+      [24, 28, "descent"],
+      [32, 36, "walk_past"]
+    ]
+  }
+]
